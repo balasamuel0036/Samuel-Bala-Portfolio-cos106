@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Samuel Bala</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-logo">SB<span class="nav-logo-dot">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-header reveal">
+      <p class="eyebrow">Let us talk</p>
+      <h1 class="page-title">Contact</h1>
+      <p class="page-subtitle">
+        Send a message using the form below. Every field is checked before
+        the form can be submitted.
+      </p>
+    </section>
+
+    <section class="contact-section reveal">
+      <!-- 
+        DIRECT CONTACT CARD: Some visitors would rather email or
+        call directly than fill out a form. tel: and mailto: links
+        let the phone number and email open the device's own phone
+        or mail app when tapped, instead of just being plain text.
+      -->
+      <div class="contact-direct glass">
+        <h2 class="contact-direct-heading">Direct contact</h2>
+        <a href="mailto:balasamuel0036@gmail.com" class="contact-direct-link">
+          <span class="contact-direct-label">Email</span>
+          balasamuel0036@gmail.com
+        </a>
+        <a href="tel:+2347068699177" class="contact-direct-link">
+          <span class="contact-direct-label">Phone</span>
+          +234 706 869 9177
+        </a>
+      </div>
+
+      <!-- 
+        NOVALIDATE: This turns off the browser's own built in validation
+        popups, so that the custom JavaScript validation in main.js is
+        the only validation the user sees. This gives full control over
+        the error messages and their styling, which a browser default
+        popup does not allow.
+      -->
+      <form id="contactForm" class="contact-form" novalidate>
+
+        <div class="form-group">
+          <label for="nameInput">Full name</label>
+          <input type="text" id="nameInput" name="name" placeholder="Your full name">
+          <span class="error-message" id="nameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="emailInput">Email address</label>
+          <input type="text" id="emailInput" name="email" placeholder="you@example.com">
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneInput">Phone number</label>
+          <input type="text" id="phoneInput" name="phone" placeholder="Digits only, for example 08012345678">
+          <span class="error-message" id="phoneError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="messageInput">Message</label>
+          <textarea id="messageInput" name="message" rows="5" placeholder="Write your message here"></textarea>
+          <span class="error-message" id="messageError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+
+        <!-- 
+          FORM STATUS: A single live region for success or general error
+          feedback after submission. aria-live="polite" means screen
+          readers announce changes to this element automatically, without
+          needing the user to navigate to it manually.
+        -->
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samuel Bala. Built for COS 106, Introduction to Web Technologies.</p>
+    <p class="footer-contact">
+      <a href="mailto:balasamuel0036@gmail.com">balasamuel0036@gmail.com</a>
+      <span class="footer-divider">&middot;</span>
+      <a href="tel:+2347068699177">+234 706 869 9177</a>
+    </p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

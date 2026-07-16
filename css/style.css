@@ -1,0 +1,1439 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   All colours and fonts are defined once here as variables.
+   Changing a value in :root updates it everywhere it is used,
+   instead of hunting through the whole file for every occurrence.
+   ============================================================ */
+:root {
+  /* Colour palette: dark navy and white, with a bright accent blue
+     used sparingly for links, buttons, and highlights. */
+  --color-navy-deep: #0A1128;
+  --color-navy-mid: #16213E;
+  --color-navy-soft: #1F2E52;
+  --color-white: #FFFFFF;
+  --color-off-white: #E8ECF4;
+  --color-muted: #93A2C7;
+  --color-accent: #3D8BFF;
+  --color-accent-bright: #6FA8FF;
+  --color-accent-2: #38BDF8;
+  --color-accent-2-bright: #7DD8FB;
+  --color-warm: #FFB454;
+
+  /* Fonts: display font for headings, body font for paragraphs. */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Shared spacing and sizing values used across sections. */
+  --max-width: 1100px;
+  --radius: 14px;
+  --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 
+    GLASSMORPHISM SURFACE: a translucent panel colour plus a blur
+    amount. Any element using .glass gets a frosted look because
+    the blurred background glow shapes (see body::before/after)
+    show softly through it, instead of sitting on a flat colour.
+  */
+  --glass-bg: rgba(31, 46, 82, 0.5);
+  --glass-bg-strong: rgba(22, 33, 62, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: 18px;
+}
+
+/* ============================================================
+   RESET AND BASE STYLES
+   Removes default browser spacing so layout is fully controlled
+   by this stylesheet rather than inconsistent browser defaults.
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-navy-deep);
+  color: var(--color-off-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 
+  PAGE LEAVE TRANSITION: the page is visible by default so nothing
+  ever appears blank if JavaScript is slow to run or blocked. When
+  a link to another page on the site is clicked, main.js adds
+  .page-leaving, fading the current page out before the browser
+  navigates away, so moving between pages feels smoother than an
+  instant jump cut. 
+*/
+body.page-leaving {
+  opacity: 0;
+}
+
+/* 
+  AMBIENT BACKGROUND GLOW: Two large, heavily blurred radial
+  gradients sit fixed behind everything on the page, one blue and
+  one cyan. They are low opacity so the dark navy background still
+  reads as the dominant colour, but they stop every page from
+  looking like one flat block of solid navy. pointer-events: none
+  means they never interfere with clicking anything on the page.
+*/
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(61, 139, 255, 0.22), transparent 70%);
+}
+
+body::after {
+  width: 420px;
+  height: 420px;
+  bottom: -100px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+}
+
+/* 
+  STACKING ORDER FIX: header must sit above main and footer at all
+  times, since it contains the fixed navigation bar. Giving header,
+  main, and footer the same z-index was a bug, because elements
+  later in the HTML (main, footer) then painted on top of earlier
+  ones (header) with equal z-index, which let scrolling page
+  content cover the nav bar. Header now gets a much higher value
+  than the content below it. 
+*/
+header {
+  position: relative;
+  z-index: 1000;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 
+  GLASS CARD UTILITY: backdrop-filter blurs whatever sits behind
+  the element (the ambient glow blobs, other content scrolling
+  underneath) while the element itself stays semi-transparent.
+  -webkit-backdrop-filter is included because Safari still needs
+  the prefixed version to render the blur. 
+*/
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Utility class: hides content visually but keeps it readable by
+   screen readers. Used on the table caption. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   NAVIGATION BAR
+   Fixed to the top of the viewport so it stays visible while
+   scrolling. Starts transparent, then JavaScript adds the
+   "scrolled" class once the page scrolls past a small threshold,
+   which fades in a solid background and a subtle shadow.
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background-color: transparent;
+  z-index: 1000;
+  transition: background-color var(--transition-slow), box-shadow var(--transition-slow), padding var(--transition-slow);
+}
+
+.navbar.scrolled {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.85rem 2rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.nav-logo-dot {
+  color: var(--color-accent);
+}
+
+/* 
+  FLEXBOX ROW: Makes nav links sit side by side horizontally.
+  gap adds even spacing between each link without needing margin
+  on every individual item. Without display: flex, list items
+  would stack vertically by default. 
+*/
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-off-white);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+/* Underline that grows from left to right on hover, built with a
+   pseudo-element rather than a border so it can be animated smoothly. */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-accent-bright);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Hamburger button, hidden by default and only shown on small
+   screens inside the media query near the bottom of this file. */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-white);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* When the menu is open, JavaScript adds "open" to the toggle
+   button, which turns the three bars into an X shape. */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================================
+   LAYOUT WRAPPERS
+   Every major section shares the same max width and centring so
+   content lines up consistently down the page.
+   ============================================================ */
+main section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-bottom: 1.8rem;
+  color: var(--color-white);
+}
+
+/* ============================================================
+   HERO SECTION
+   CSS GRID: Two columns on wide screens, text on the left and
+   photo on the right. grid-template-columns: 1.1fr 0.9fr gives
+   the text slightly more room than the image. On mobile this
+   collapses to a single column, see the media query below.
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 100vh;
+  padding-top: 8rem;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-bright);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* 
+  CLAMP FONT SIZING: clamp(min, preferred, max) lets the heading
+  scale smoothly with the viewport width instead of jumping
+  abruptly between fixed sizes at each breakpoint. On a small
+  phone it sits near the minimum, on a large desktop it sits
+  near the maximum, and it scales fluidly in between. 
+*/
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.1;
+  margin-bottom: 1.3rem;
+}
+
+.hero-tagline {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--color-off-white);
+  margin-bottom: 1rem;
+  max-width: 34rem;
+}
+
+.hero-bio {
+  font-size: 1rem;
+  color: var(--color-muted);
+  max-width: 34rem;
+  margin-bottom: 2.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.hero-quick-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.hero-quick-contact a {
+  color: var(--color-off-white);
+  transition: color var(--transition-fast);
+}
+
+.hero-quick-contact a:hover {
+  color: var(--color-accent-bright);
+}
+
+.hero-quick-divider {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+/* Pressing a button briefly scales it down instead of up, the way
+   a physical button gives under a fingertip. This runs on top of
+   whichever hover transform is already active. */
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 28px rgba(61, 139, 255, 0.4);
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  color: var(--color-off-white);
+  border: 1.5px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-bright);
+  transform: translateY(-3px);
+}
+
+/* Hero image with a soft frame effect built from a positioned
+   pseudo-element style div, rather than a plain border, so it
+   reads as a designed detail instead of a default outline. */
+.hero-image-wrap {
+  position: relative;
+  justify-self: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-image-frame {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid var(--color-accent-2);
+  border-radius: var(--radius);
+  z-index: 1;
+}
+
+/* ============================================================
+   QUICK FACTS TABLE
+   Styled to look like a clean data readout, fitting the
+   cybersecurity theme, rather than a default browser table.
+   ============================================================ */
+.facts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.facts-table th,
+.facts-table td {
+  text-align: left;
+  padding: 0.9rem 1.3rem;
+  font-size: 0.95rem;
+}
+
+.facts-table thead th {
+  background: linear-gradient(90deg, var(--color-navy-soft), rgba(56, 189, 248, 0.18));
+  color: var(--color-accent-2-bright);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+.facts-table tbody th {
+  color: var(--color-white);
+  font-weight: 500;
+  width: 40%;
+}
+
+.facts-table tbody td {
+  color: var(--color-muted);
+}
+
+.facts-table tbody tr:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================
+   SKILLS SNAPSHOT
+   Each skill is a flex row so the name and level tag sit on
+   opposite ends of the same line.
+   ============================================================ */
+.skills-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  margin-bottom: 0.9rem;
+  border-left: 3px solid var(--color-accent);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* 
+  ALTERNATING ACCENT: nth-child(even) targets every second item in
+  the list, giving it the cyan accent instead of the blue one used
+  by default. This is a small rhythm effect, rather than one flat
+  colour repeated down the whole list. 
+*/
+.skills-list li:nth-child(even) {
+  border-left-color: var(--color-accent-2);
+}
+
+.skills-list li:hover {
+  transform: translateX(8px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.skill-name {
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.skill-level {
+  font-size: 0.88rem;
+  color: var(--color-accent-bright);
+}
+
+.skills-list li:nth-child(even) .skill-level {
+  color: var(--color-accent-2-bright);
+}
+
+.skills-note {
+  margin-top: 1.2rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.skills-note a {
+  color: var(--color-accent-bright);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-accent);
+}
+
+/* ============================================================
+   INNER PAGE HEADER
+   Used at the top of About, Projects, Planner, and Contact so
+   every inner page opens with the same visual rhythm as the
+   homepage hero, just shorter.
+   ============================================================ */
+.page-header {
+  padding-top: 9rem !important;
+  padding-bottom: 3rem !important;
+  text-align: center;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--color-white);
+  margin-bottom: 0.8rem;
+}
+
+.page-subtitle {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   ABOUT PAGE BLOCKS
+   Each section on the About page shares this wrapper so spacing
+   and the divider line between sections stay consistent.
+   ============================================================ */
+.about-block {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.about-text {
+  color: var(--color-off-white);
+  max-width: 42rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 
+  DEFINITION LIST LAYOUT: dt and dd pairs are wrapped in a div so
+  each row can be turned into a flex row with the label on the
+  left and the value on the right, which a bare dl cannot do on
+  its own since dt and dd are not siblings you can pair with
+  nth-child selectors reliably. 
+*/
+.about-facts-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  max-width: 32rem;
+}
+
+.about-facts-row dt {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.about-facts-row dd {
+  color: var(--color-white);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Tag style list for the specific areas within Samuel's career
+   goal, small pill shaped items rather than a plain bullet list. */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.tag-list li {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  color: var(--color-accent-bright);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: transform var(--transition-fast);
+}
+
+.tag-list li:hover {
+  transform: translateY(-3px);
+}
+
+/* Cycling through three accent colours across the tag list keeps
+   a row of otherwise identical pills from reading as one flat
+   block of colour. nth-child(3n+2) and nth-child(3n) each grab a
+   different third of the list. */
+.tag-list li:nth-child(3n+2) {
+  color: var(--color-accent-2-bright);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.tag-list li:nth-child(3n) {
+  color: var(--color-warm);
+  border-color: rgba(255, 180, 84, 0.3);
+}
+
+.skills-subheading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-accent-bright);
+  margin: 1.6rem 0 0.9rem;
+}
+
+.skills-subheading:first-of-type {
+  margin-top: 0;
+}
+
+/* ============================================================
+   MULTIMEDIA EMBED
+   The wrapper uses the classic "padding hack" for a responsive
+   16:9 video, since iframes do not naturally respect max-width
+   and aspect-ratio support varies across older browsers. The
+   iframe is positioned absolutely to fill that padded box.
+   ============================================================ */
+.video-figure {
+  max-width: 42rem;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.3);
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-figure figcaption {
+  margin-top: 0.7rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   HOBBY CARDS
+   A simple two column grid that collapses to one column on
+   mobile inside the existing 768px breakpoint below.
+   ============================================================ */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.hobby-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  border-top: 3px solid var(--color-accent);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hobby-card:nth-child(even) {
+  border-top-color: var(--color-accent-2);
+}
+
+.hobby-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+}
+
+.hobby-card h3 {
+  font-family: var(--font-display);
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+}
+
+.hobby-card p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+/* ============================================================
+   EXPERIENCE TIMELINE
+   A vertical line runs down the left edge, built from a single
+   pseudo-element on the ordered list rather than a border on each
+   item, so it reads as one continuous thread connecting every
+   entry instead of separate disconnected borders.
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-2));
+  opacity: 0.5;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.3rem 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.2rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.timeline-item:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.8rem;
+  top: 1.5rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent-2);
+  box-shadow: 0 0 0 4px var(--color-navy-deep);
+}
+
+.timeline-year {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent-2-bright);
+  font-weight: 600;
+}
+
+.timeline-item h3 {
+  font-family: var(--font-display);
+  color: var(--color-white);
+  margin: 0.4rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.timeline-item p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+/* ============================================================
+   PROJECTS GRID
+   auto-fit with minmax lets the browser decide how many cards
+   fit per row based on available width, collapsing to a single
+   column on narrow screens without a dedicated media query.
+   ============================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+}
+
+.project-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border-top: 3px solid var(--color-accent);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Each project card in the grid cycles through a different accent
+   colour along its top edge, so the row reads as varied rather
+   than three identical boxes in a line. */
+.project-card:nth-child(3n+2) {
+  border-top-color: var(--color-accent-2);
+}
+
+.project-card:nth-child(3n) {
+  border-top-color: var(--color-warm);
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-body {
+  padding: 1.5rem;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-white);
+  margin-bottom: 0.6rem;
+}
+
+.project-desc {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.project-stack li {
+  font-size: 0.78rem;
+  color: var(--color-accent-bright);
+  background-color: var(--color-navy-soft);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+}
+
+.project-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-bright);
+  transition: color var(--transition-fast);
+}
+
+.project-link:hover {
+  color: var(--color-white);
+}
+
+/* ============================================================
+   ACADEMIC PLANNER
+   ============================================================ */
+.planner-section {
+  padding-top: 1rem !important;
+}
+
+.task-form {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.9rem 1.2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast);
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.task-input::placeholder {
+  color: var(--color-muted);
+}
+
+.task-filters {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-navy-soft);
+  background-color: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-off-white);
+}
+
+.filter-btn.active {
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+/* 
+  TASK ITEM: Built entirely by JavaScript, so these classes exist
+  in the stylesheet ready and waiting for the elements main.js
+  creates. This keeps styling and structure logic cleanly separated,
+  the JS never has to set inline styles.
+*/
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  animation: taskIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes taskIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-muted);
+  background-color: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.task-item {
+  border-left: 3px solid var(--color-accent);
+}
+
+.task-item:nth-child(even) {
+  border-left-color: var(--color-accent-2);
+}
+
+.task-checkbox.checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.task-checkbox.checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--color-off-white);
+  word-break: break-word;
+}
+
+.task-text.completed {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.task-delete {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.task-delete:hover {
+  color: #FF6B6B;
+}
+
+.empty-state {
+  color: var(--color-muted);
+  text-align: center;
+  padding: 2rem 0;
+  display: none;
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+.task-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--color-accent-bright);
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.clear-btn:hover {
+  color: var(--color-white);
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+/* ============================================================
+   DIRECT CONTACT CARD
+   ============================================================ */
+.contact-direct {
+  max-width: 32rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-direct-heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-white);
+}
+
+.contact-direct-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--color-accent-bright);
+  font-weight: 600;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact-direct-link:hover {
+  color: var(--color-white);
+  transform: translateX(4px);
+}
+
+.contact-direct-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.contact-form {
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--color-off-white);
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.9rem 1.1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(61, 139, 255, 0.18);
+}
+
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-2);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--color-muted);
+}
+
+/* 
+  INVALID STATE: JavaScript adds this class to a field once it has
+  been checked and found invalid. The red border gives an instant
+  visual signal, backed up by the actual text message below it for
+  anyone who cannot rely on colour alone. 
+*/
+.form-group input.invalid,
+.form-group textarea.invalid {
+  border-color: #FF6B6B;
+}
+
+.error-message {
+  font-size: 0.82rem;
+  color: #FF9B9B;
+  min-height: 1em;
+}
+
+.form-status {
+  font-size: 0.92rem;
+  min-height: 1.2em;
+}
+
+.form-status.success {
+  color: #6FE3A8;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.footer-contact {
+  margin-top: 0.6rem;
+}
+
+.footer-contact a {
+  color: var(--color-accent-bright);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.footer-contact a:hover {
+  color: var(--color-white);
+}
+
+.footer-divider {
+  margin: 0 0.5rem;
+  color: var(--color-muted);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent-bright);
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATION
+   Elements start slightly lower and invisible. When the
+   Intersection Observer in main.js adds the "revealed" class,
+   this transition animates them up into place. This is a real
+   CSS transition, not an animation library.
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Simple keyframe animation used for the accent dot in the logo,
+   a small ambient detail rather than a distracting effect. */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.nav-logo-dot {
+  display: inline-block;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   Tablet: max-width 1024px. Mobile: max-width 768px.
+   Mobile-first values are set above as the base; these queries
+   override only what needs to change for smaller screens.
+   ============================================================ */
+/* 
+  NAV SPECIFIC BREAKPOINT: With five links plus a logo, the nav bar
+  starts feeling cramped before the general 1024px tablet breakpoint
+  is reached. This rule switches to the mobile hamburger menu a
+  little earlier than the rest of the layout changes, just for the
+  nav, so text never overlaps or wraps awkwardly at in-between
+  widths like a tablet held upright. 
+*/
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    max-width: 300px;
+    background-color: var(--color-navy-mid);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.2rem;
+    transition: right var(--transition-slow);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    gap: 2rem;
+  }
+
+  main section {
+    padding: 4.5rem 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Stack the hero into a single column, image above text, so
+     the photo is seen first on mobile without a wide grid. */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 7rem;
+    min-height: auto;
+  }
+
+  .hero-image-wrap {
+    order: -1;
+  }
+
+  .hero-tagline,
+  .hero-bio {
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .skills-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .facts-table th,
+  .facts-table td {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .hobby-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-facts-row {
+    max-width: 100%;
+  }
+
+  .hero-quick-contact {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-dot {
+    left: -1.5rem;
+  }
+}

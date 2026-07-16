@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Samuel Bala</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-logo">SB<span class="nav-logo-dot">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-header reveal">
+      <p class="eyebrow">Concept work</p>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">
+        I do not have public projects live yet, since I am still building my
+        skills. The three below are concept projects that describe what I am
+        working toward, written the way I intend to actually build them.
+      </p>
+    </section>
+
+    <!-- 
+      PROJECT GRID: CSS Grid with auto-fit and minmax lets the number of
+      columns adjust automatically to the screen width, without needing a
+      separate media query rule for every breakpoint. Each card is an
+      <article>, the correct semantic element for a self contained piece
+      of content like a project entry.
+    -->
+    <section class="projects-grid-wrap reveal">
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <img src="images/project-quiz.svg" alt="Diagram representing a phishing awareness quiz" class="project-image">
+          <div class="project-body">
+            <h2 class="project-title">Phishing Awareness Quiz</h2>
+            <p class="project-desc">
+              A concept interactive quiz that would show real looking email
+              examples and ask the user to spot the phishing attempt, then
+              explain the warning signs afterward. A practical way to
+              practise JavaScript logic while learning something genuinely
+              useful about social engineering.
+            </p>
+            <ul class="project-stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a href="#" class="project-link" aria-label="Simulated link for Phishing Awareness Quiz project, not a live project yet">
+              View project (concept, not yet live) &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="images/project-lock.svg" alt="Diagram representing a secure login form project" class="project-image">
+          <div class="project-body">
+            <h2 class="project-title">Secure Login Form</h2>
+            <p class="project-desc">
+              A concept login page that would demonstrate front end
+              security practices, such as password strength feedback,
+              input validation, and clear error messaging, without ever
+              storing a real password in plain text.
+            </p>
+            <ul class="project-stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a href="#" class="project-link" aria-label="Simulated link for Secure Login Form project, not a live project yet">
+              View project (concept, not yet live) &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="images/project-terminal.svg" alt="Diagram representing a simple port scanner tool" class="project-image">
+          <div class="project-body">
+            <h2 class="project-title">Simple Port Scanner</h2>
+            <p class="project-desc">
+              A planned command line style tool for practising with open
+              ports and basic network reconnaissance in a safe, controlled
+              lab environment, as part of my early ethical hacking studies.
+            </p>
+            <ul class="project-stack">
+              <li>Python</li>
+              <li>Networking basics</li>
+            </ul>
+            <a href="#" class="project-link" aria-label="Simulated link for Simple Port Scanner project, not a live project yet">
+              View project (concept, not yet live) &rarr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samuel Bala. Built for COS 106, Introduction to Web Technologies.</p>
+    <p class="footer-contact">
+      <a href="mailto:balasamuel0036@gmail.com">balasamuel0036@gmail.com</a>
+      <span class="footer-divider">&middot;</span>
+      <a href="tel:+2347068699177">+234 706 869 9177</a>
+    </p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Planner | Samuel Bala</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" id="navbar">
+      <a href="index.html" class="nav-logo">SB<span class="nav-logo-dot">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="planner.html" class="active">Planner</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-header reveal">
+      <p class="eyebrow">Stay on track</p>
+      <h1 class="page-title">Academic Planner</h1>
+      <p class="page-subtitle">
+        Add tasks, mark them complete, and delete them when you are done.
+        Everything here is saved in this browser, so your list is still
+        here the next time you open this page.
+      </p>
+    </section>
+
+    <!-- 
+      PLANNER FORM: This is not the site's contact form, so it does not
+      need name/email/phone validation, but it is still a real HTML form.
+      Using a form (rather than a bare input and button) means pressing
+      Enter inside the text field submits it too, which is expected
+      behaviour for anyone used to to-do list apps.
+    -->
+    <section class="planner-section reveal">
+      <form id="taskForm" class="task-form">
+        <label for="taskInput" class="visually-hidden">New task</label>
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Add a task, for example: Finish COS 106 reading"
+          autocomplete="off"
+          required>
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </form>
+
+      <!-- 
+        FILTER CONTROLS: Lets the user narrow the visible list without
+        deleting anything. These buttons are plain buttons, not a form,
+        because they do not submit data anywhere, they only change what
+        JavaScript displays on the page.
+      -->
+      <div class="task-filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <!-- 
+        TASK LIST: Starts empty in the HTML. Every task item below this
+        point is created entirely by JavaScript using DOM manipulation,
+        see the renderTasks function in js/main.js. Keeping the markup
+        empty here and building it dynamically is what makes this a real
+        interactive application rather than a static list.
+      -->
+      <ul id="taskList" class="task-list"></ul>
+
+      <p id="emptyState" class="empty-state">No tasks yet. Add your first task above.</p>
+
+      <div class="task-summary">
+        <span id="taskCount">0 tasks</span>
+        <button type="button" id="clearCompleted" class="clear-btn">Clear completed</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samuel Bala. Built for COS 106, Introduction to Web Technologies.</p>
+    <p class="footer-contact">
+      <a href="mailto:balasamuel0036@gmail.com">balasamuel0036@gmail.com</a>
+      <span class="footer-divider">&middot;</span>
+      <a href="tel:+2347068699177">+234 706 869 9177</a>
+    </p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
