@@ -5,44 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Samuel Bala | Student Portfolio</title>
 
-  <!-- 
-    GOOGLE FONTS: Space Grotesk is a geometric, technical looking font.
-    It is used for headings because it fits a cybersecurity and tech themed
-    portfolio better than a generic system font. Inter is used for body text
-    because it stays highly readable at small sizes, which matters for
-    paragraphs and form labels on mobile screens.
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- All styling lives in one external file, as required by the brief. -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- 
-    FIXED NAVIGATION: This nav sits at the top of every page and stays there
-    while the user scrolls, because of position: fixed in the CSS. It starts
-    transparent so the hero image shows through, then JavaScript adds the
-    "scrolled" class once the user scrolls down, which triggers a background
-    colour transition. See js/main.js for that logic.
-  -->
   <header>
     <nav class="navbar" id="navbar">
       <a href="index.html" class="nav-logo">SB<span class="nav-logo-dot">.</span></a>
-
-      <!-- 
-        HAMBURGER BUTTON: Hidden on desktop with CSS, shown only on small
-        screens. aria-label and aria-expanded exist so screen readers can
-        announce what this button does and whether the menu is open.
-      -->
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
-
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -54,14 +30,6 @@
   </header>
 
   <main>
-
-    <!-- 
-      HERO SECTION: This is the first thing a visitor sees. It uses CSS Grid
-      to place the photo and text side by side on wide screens, then the
-      breakpoint in style.css stacks them vertically on mobile. The eyebrow
-      text ("Cybersecurity Student") gives context before the name, the way
-      a business card puts a title near a name.
-    -->
     <section class="hero" id="home">
       <div class="hero-text reveal">
         <p class="eyebrow">Cybersecurity Student &middot; Web Developer in training</p>
@@ -90,21 +58,10 @@
       </div>
 
       <div class="hero-image-wrap reveal">
-        <!-- 
-          IMAGE: The alt text describes the image for screen readers and for
-          anyone whose image fails to load. Replace images/profile.jpg with
-          any new photo later, the filename in this tag must match exactly.
-        -->
         <img src="images/profile.jpg" alt="Portrait of Samuel Bala" class="hero-image">
         <div class="hero-image-frame" aria-hidden="true"></div>
       </div>
     </section>
-
-    <!-- 
-      QUICK FACTS TABLE: The assignment brief requires a table somewhere on
-      the site. A small facts table fits naturally here because it summarises
-      who Samuel is at a glance, which is exactly what a homepage should do.
-    -->
     <section class="facts reveal">
       <h2 class="section-heading">Quick facts</h2>
       <table class="facts-table">
@@ -139,13 +96,6 @@
         </tbody>
       </table>
     </section>
-
-    <!-- 
-      SKILLS SNAPSHOT: An unordered list is the correct semantic element here
-      because these skills have no required order, unlike a numbered process.
-      Each item includes a short skill-level tag styled with CSS, not a
-      separate image, which keeps the markup light.
-    -->
     <section class="skills-snapshot reveal">
       <h2 class="section-heading">What I am building</h2>
       <ul class="skills-list">
@@ -173,12 +123,6 @@
     </section>
 
   </main>
-
-  <!-- 
-    FOOTER: Contains a closing note and a simple link list. Using a list for
-    links (rather than separated spans or divs) is the semantically correct
-    choice, since these are a related group of navigation items.
-  -->
   <footer class="site-footer">
     <p>&copy; 2026 Samuel Bala. Built for COS 106, Introduction to Web Technologies.</p>
     <p class="footer-contact">
@@ -193,13 +137,6 @@
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </footer>
-
-  <!-- 
-    SCRIPT PLACEMENT: main.js is loaded at the very end of the body. This
-    matters because the browser reads HTML from top to bottom, so by the
-    time this script runs, every element above it already exists in the
-    page and JavaScript can safely find and use them.
-  -->
   <script src="js/main.js"></script>
 </body>
 </html>
