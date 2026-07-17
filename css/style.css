@@ -29,23 +29,11 @@
   --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* 
-    GLASSMORPHISM SURFACE: a translucent panel colour plus a blur
-    amount. Any element using .glass gets a frosted look because
-    the blurred background glow shapes (see body::before/after)
-    show softly through it, instead of sitting on a flat colour.
-  */
   --glass-bg: rgba(31, 46, 82, 0.5);
   --glass-bg-strong: rgba(22, 33, 62, 0.72);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-blur: 18px;
 }
-
-/* ============================================================
-   RESET AND BASE STYLES
-   Removes default browser spacing so layout is fully controlled
-   by this stylesheet rather than inconsistent browser defaults.
-   ============================================================ */
 * {
   margin: 0;
   padding: 0;
@@ -67,24 +55,14 @@ body {
 }
 
 /* 
-  PAGE LEAVE TRANSITION: the page is visible by default so nothing
-  ever appears blank if JavaScript is slow to run or blocked. When
-  a link to another page on the site is clicked, main.js adds
-  .page-leaving, fading the current page out before the browser
-  navigates away, so moving between pages feels smoother than an
-  instant jump cut. 
+  PAGE LEAVE TRANSITION: 
 */
 body.page-leaving {
   opacity: 0;
 }
 
 /* 
-  AMBIENT BACKGROUND GLOW: Two large, heavily blurred radial
-  gradients sit fixed behind everything on the page, one blue and
-  one cyan. They are low opacity so the dark navy background still
-  reads as the dominant colour, but they stop every page from
-  looking like one flat block of solid navy. pointer-events: none
-  means they never interfere with clicking anything on the page.
+  AMBIENT BACKGROUND GLOW
 */
 body::before,
 body::after {
@@ -113,13 +91,7 @@ body::after {
 }
 
 /* 
-  STACKING ORDER FIX: header must sit above main and footer at all
-  times, since it contains the fixed navigation bar. Giving header,
-  main, and footer the same z-index was a bug, because elements
-  later in the HTML (main, footer) then painted on top of earlier
-  ones (header) with equal z-index, which let scrolling page
-  content cover the nav bar. Header now gets a much higher value
-  than the content below it. 
+  STACKING ORDER FIX
 */
 header {
   position: relative;
@@ -147,11 +119,7 @@ ul {
 }
 
 /* 
-  GLASS CARD UTILITY: backdrop-filter blurs whatever sits behind
-  the element (the ambient glow blobs, other content scrolling
-  underneath) while the element itself stays semi-transparent.
-  -webkit-backdrop-filter is included because Safari still needs
-  the prefixed version to render the blur. 
+  GLASS CARD UTILITY 
 */
 .glass {
   background: var(--glass-bg);
@@ -160,9 +128,6 @@ ul {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
 }
-
-/* Utility class: hides content visually but keeps it readable by
-   screen readers. Used on the table caption. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -172,13 +137,9 @@ ul {
   white-space: nowrap;
 }
 
-/* ============================================================
+/* 
    NAVIGATION BAR
-   Fixed to the top of the viewport so it stays visible while
-   scrolling. Starts transparent, then JavaScript adds the
-   "scrolled" class once the page scrolls past a small threshold,
-   which fades in a solid background and a subtle shadow.
-   ============================================================ */
+*/
 .navbar {
   position: fixed;
   top: 0;
@@ -212,13 +173,6 @@ ul {
 .nav-logo-dot {
   color: var(--color-accent);
 }
-
-/* 
-  FLEXBOX ROW: Makes nav links sit side by side horizontally.
-  gap adds even spacing between each link without needing margin
-  on every individual item. Without display: flex, list items
-  would stack vertically by default. 
-*/
 .nav-links {
   display: flex;
   gap: 2.2rem;
@@ -233,8 +187,6 @@ ul {
   transition: color var(--transition-fast);
 }
 
-/* Underline that grows from left to right on hover, built with a
-   pseudo-element rather than a border so it can be animated smoothly. */
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -256,8 +208,6 @@ ul {
   width: 100%;
 }
 
-/* Hamburger button, hidden by default and only shown on small
-   screens inside the media query near the bottom of this file. */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -278,8 +228,6 @@ ul {
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-/* When the menu is open, JavaScript adds "open" to the toggle
-   button, which turns the three bars into an X shape. */
 .nav-toggle.open span:nth-child(1) {
   transform: translateY(8px) rotate(45deg);
 }
@@ -290,11 +238,6 @@ ul {
   transform: translateY(-8px) rotate(-45deg);
 }
 
-/* ============================================================
-   LAYOUT WRAPPERS
-   Every major section shares the same max width and centring so
-   content lines up consistently down the page.
-   ============================================================ */
 main section {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -308,13 +251,6 @@ main section {
   color: var(--color-white);
 }
 
-/* ============================================================
-   HERO SECTION
-   CSS GRID: Two columns on wide screens, text on the left and
-   photo on the right. grid-template-columns: 1.1fr 0.9fr gives
-   the text slightly more room than the image. On mobile this
-   collapses to a single column, see the media query below.
-   ============================================================ */
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -333,13 +269,6 @@ main section {
   font-weight: 500;
 }
 
-/* 
-  CLAMP FONT SIZING: clamp(min, preferred, max) lets the heading
-  scale smoothly with the viewport width instead of jumping
-  abruptly between fixed sizes at each breakpoint. On a small
-  phone it sits near the minimum, on a large desktop it sits
-  near the maximum, and it scales fluidly in between. 
-*/
 .hero-text h1 {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 6vw, 4.2rem);
@@ -404,9 +333,6 @@ main section {
   transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
-/* Pressing a button briefly scales it down instead of up, the way
-   a physical button gives under a fingertip. This runs on top of
-   whichever hover transform is already active. */
 .btn:active {
   transform: scale(0.96);
 }
@@ -436,9 +362,6 @@ main section {
   transform: translateY(-3px);
 }
 
-/* Hero image with a soft frame effect built from a positioned
-   pseudo-element style div, rather than a plain border, so it
-   reads as a designed detail instead of a default outline. */
 .hero-image-wrap {
   position: relative;
   justify-self: center;
@@ -466,11 +389,6 @@ main section {
   z-index: 1;
 }
 
-/* ============================================================
-   QUICK FACTS TABLE
-   Styled to look like a clean data readout, fitting the
-   cybersecurity theme, rather than a default browser table.
-   ============================================================ */
 .facts-table {
   width: 100%;
   border-collapse: collapse;
