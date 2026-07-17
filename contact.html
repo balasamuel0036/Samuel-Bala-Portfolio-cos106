@@ -45,12 +45,7 @@
     </section>
 
     <section class="contact-section reveal">
-      <!-- 
-        DIRECT CONTACT CARD: Some visitors would rather email or
-        call directly than fill out a form. tel: and mailto: links
-        let the phone number and email open the device's own phone
-        or mail app when tapped, instead of just being plain text.
-      -->
+    
       <div class="contact-direct glass">
         <h2 class="contact-direct-heading">Direct contact</h2>
         <a href="mailto:balasamuel0036@gmail.com" class="contact-direct-link">
@@ -63,13 +58,6 @@
         </a>
       </div>
 
-      <!-- 
-        NOVALIDATE: This turns off the browser's own built in validation
-        popups, so that the custom JavaScript validation in main.js is
-        the only validation the user sees. This gives full control over
-        the error messages and their styling, which a browser default
-        popup does not allow.
-      -->
       <form id="contactForm" class="contact-form" novalidate>
 
         <div class="form-group">
@@ -98,12 +86,6 @@
 
         <button type="submit" class="btn btn-primary">Send message</button>
 
-        <!-- 
-          FORM STATUS: A single live region for success or general error
-          feedback after submission. aria-live="polite" means screen
-          readers announce changes to this element automatically, without
-          needing the user to navigate to it manually.
-        -->
         <p id="formStatus" class="form-status" aria-live="polite"></p>
       </form>
     </section>
